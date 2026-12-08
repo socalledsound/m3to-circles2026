@@ -1,0 +1,19 @@
+{
+  "name": "m3to-circles2026",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "supersonic-scsynth": "^0.104.0",
+    "supersonic-scsynth-core": "^0.104.0",
+    "supersonic-scsynth-synthdefs": "^0.104.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}
