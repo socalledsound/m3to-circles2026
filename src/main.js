@@ -47,24 +47,30 @@ function getResizeCursor(dx, dy) {
 }
 
 function updateHud({ status, mode, activeCount, errorMessage }) {
-  statusDotEl.dataset.state = status;
-
-  if (status === 'error') {
-    statusTextEl.textContent = `Audio error: ${errorMessage || 'Unable to start SuperSonic'}`;
-  } else if (status === 'booting') {
-    statusTextEl.textContent = 'Starting SuperSonic engine…';
-  } else if (status === 'ready') {
-    const modeTag = mode === 'sab' ? 'SAB' : mode === 'postMessage' ? 'PM' : '';
-    const engineLabel = modeTag ? `SuperSonic (${modeTag})` : 'SuperSonic';
-    statusTextEl.textContent =
-      activeCount > 0
-        ? `${engineLabel} · ${activeCount} / 9 playing`
-        : `${engineLabel} ready · Click any circle`;
-  } else {
-    statusTextEl.textContent = 'Click any circle to spin & play';
+  if (statusDotEl) {
+    statusDotEl.dataset.state = status;
   }
 
-  stopAllBtn.hidden = activeCount === 0;
+  if (statusTextEl) {
+    if (status === 'error') {
+      statusTextEl.textContent = `Audio error: ${errorMessage || 'Unable to start SuperSonic'}`;
+    } else if (status === 'booting') {
+      statusTextEl.textContent = 'Starting SuperSonic engine…';
+    } else if (status === 'ready') {
+      const modeTag = mode === 'sab' ? 'SAB' : mode === 'postMessage' ? 'PM' : '';
+      const engineLabel = modeTag ? `SuperSonic (${modeTag})` : 'SuperSonic';
+      statusTextEl.textContent =
+        activeCount > 0
+          ? `${engineLabel} · ${activeCount} / 9 playing`
+          : `${engineLabel} ready · Click any circle`;
+    } else {
+      statusTextEl.textContent = 'Click any circle to spin & play';
+    }
+  }
+
+  if (stopAllBtn) {
+    stopAllBtn.hidden = activeCount === 0;
+  }
 }
 
 const audioEngine = new CirclesAudioEngine(CIRCLES_CONFIG, updateHud);
@@ -257,7 +263,7 @@ for (const config of CIRCLES_CONFIG) {
   circleStates.push(state);
 }
 
-stopAllBtn.addEventListener('click', stopAllCircles);
+stopAllBtn?.addEventListener('click', stopAllCircles);
 
 // Optional keyboard shortcuts: keys 1-9 toggle circles 1-9, Escape stops all
 window.addEventListener('keydown', (event) => {
